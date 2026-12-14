@@ -33,3 +33,7 @@ cleon-evo-api/logs/
 
 # Compilación
 cleon-evo-api/target/
+
+# Logs de ejecución
+logs/
+*.log
