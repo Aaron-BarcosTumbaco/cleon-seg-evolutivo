@@ -9,8 +9,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.PriorityQueue;
 
 @Slf4j
 @Service
@@ -32,31 +34,55 @@ public class BusquedaDatasetClinicoService {
     @Value("${rag.dataset.busqueda.habilitada:false}")
     private boolean habilitada;
 
-    private volatile List<FragmentoClinico> fragmentos = List.of();
+    private volatile List<FragmentoIndexado> fragmentos = List.of();
+
+    private record FragmentoIndexado(
+            String id,
+            String titulo,
+            String contenido,
+            float[] embedding
+    ) {
+    }
+
+    private record Candidato(
+            FragmentoIndexado fragmento,
+            double similitud,
+            int orden
+    ) {
+    }
 
     public synchronized void cargarIndice() {
         long inicio = System.nanoTime();
 
         if (!habilitada) {
             fragmentos = List.of();
+            log.info("Búsqueda MTSamples deshabilitada");
             return;
         }
 
-        fragmentos = fragmentoClinicoRepository
-                .findByModeloEmbedding(modeloEmbedding)
-                .stream()
-                .filter(fragmento ->
-                        "MTSamples".equals(fragmento.fuente()))
-                .filter(fragmento ->
-                        fragmento.contenido() != null
-                                && !fragmento.contenido().isBlank())
-                .filter(fragmento ->
-                        embeddingService.esValido(fragmento.embedding()))
-                .toList();
+        List<FragmentoClinico> almacenados = fragmentoClinicoRepository.findByModeloEmbedding(modeloEmbedding);
+        List<FragmentoIndexado> indice = new ArrayList<>();
 
-        log.info("Índice MTSamples: {} fragmentos cargados en {} ms",
-                fragmentos.size(),
-                (System.nanoTime() - inicio) / 1_000_000);
+        for (FragmentoClinico fragmento : almacenados) {
+            if (!"MTSamples".equals(fragmento.fuente())
+                    || fragmento.contenido() == null
+                    || fragmento.contenido().isBlank()
+                    || !embeddingService.esValido(fragmento.embedding())) {
+                continue;
+            }
+
+            indice.add(new FragmentoIndexado(
+                    fragmento.id(),
+                    fragmento.titulo(),
+                    fragmento.contenido(),
+                    SimilitudCoseno.normalizar(fragmento.embedding())
+            ));
+        }
+
+        fragmentos = List.copyOf(indice);
+
+        log.info("Índice MTSamples: {} fragmentos cargados y normalizados en {} ms",
+                fragmentos.size(), (System.nanoTime() - inicio) / 1_000_000);
     }
 
     public List<ResultadoSemanticoDTO> buscar(float[] vectorPregunta) {
@@ -64,40 +90,68 @@ public class BusquedaDatasetClinicoService {
             return List.of();
         }
 
-        long inicio = System.nanoTime();
-
         embeddingService.validarEmbedding(vectorPregunta);
 
-        List<ResultadoSemanticoDTO> resultados = fragmentos.stream()
-                .map(fragmento -> comparar(fragmento, vectorPregunta))
-                .filter(resultado ->
-                        resultado.similitud() >= similitudMinima)
-                .sorted(Comparator.comparingDouble(
-                        ResultadoSemanticoDTO::similitud).reversed())
-                .limit(topK)
-                .toList();
-
-        log.info("Búsqueda MTSamples: {} ms, {} resultados",
-                (System.nanoTime() - inicio) / 1_000_000,
-                resultados.size());
-
-        return resultados;
+        return buscarNormalizado(SimilitudCoseno.normalizar(vectorPregunta));
     }
 
-    private ResultadoSemanticoDTO comparar(
-            FragmentoClinico fragmento, float[] vectorPregunta) {
+    List<ResultadoSemanticoDTO> buscarNormalizado(float[] vectorPregunta) {
+        List<FragmentoIndexado> indice = fragmentos;
 
-        double similitud = SimilitudCoseno.calcular(
-                vectorPregunta, fragmento.embedding()
-        );
+        if (!habilitada || indice.isEmpty() || topK <= 0) {
+            return List.of();
+        }
 
-        return new ResultadoSemanticoDTO(
-                fragmento.id(),
-                "MTSamples",
-                fragmento.titulo(),
-                fragmento.contenido(),
-                similitud
-        );
+        long inicio = System.nanoTime();
+
+        Comparator<Candidato> comparador = Comparator
+                .comparingDouble(Candidato::similitud)
+                .thenComparing(Comparator.comparingInt(Candidato::orden).reversed());
+
+        PriorityQueue<Candidato> mejores = new PriorityQueue<>(
+                Math.min(topK, indice.size()), comparador);
+
+        int comparados = 0;
+        int coincidencias = 0;
+
+        for (int i = 0; i < indice.size(); i++) {
+            FragmentoIndexado fragmento = indice.get(i);
+            double similitud = SimilitudCoseno.productoEscalar(vectorPregunta, fragmento.embedding());
+
+            comparados++;
+
+            if (similitud < similitudMinima) {
+                continue;
+            }
+
+            coincidencias++;
+
+            Candidato candidato = new Candidato(fragmento, similitud, i);
+
+            if (mejores.size() < topK) {
+                mejores.offer(candidato);
+            } else if (comparador.compare(candidato, mejores.peek()) > 0) {
+                mejores.poll();
+                mejores.offer(candidato);
+            }
+        }
+
+        List<ResultadoSemanticoDTO> resultados = mejores.stream()
+                .sorted(comparador.reversed())
+                .map(candidato -> new ResultadoSemanticoDTO(
+                        candidato.fragmento().id(),
+                        "MTSamples",
+                        candidato.fragmento().titulo(),
+                        candidato.fragmento().contenido(),
+                        candidato.similitud()
+                ))
+                .toList();
+
+        log.info("Búsqueda MTSamples: {} ms, {} comparados, {} coincidencias, {} resultados",
+                (System.nanoTime() - inicio) / 1_000_000,
+                comparados, coincidencias, resultados.size());
+
+        return resultados;
     }
 
     public int obtenerCantidadVectorizada() {
