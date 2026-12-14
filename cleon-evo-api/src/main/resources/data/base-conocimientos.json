@@ -1,0 +1,364 @@
+[
+    {
+        "id": "BC001",
+        "categoria": "anamnesis",
+        "tema": "infeccion_respiratoria_aguda",
+        "contenido": "La infección respiratoria aguda comprende afecciones que pueden comprometer las vías respiratorias superiores o inferiores. En la anamnesis pueden documentarse tos, congestión nasal, dolor de garganta, fiebre, malestar general y dificultad respiratoria. Para analizar el caso se deben identificar los síntomas descritos, la fecha de aparición, la duración, la presencia de contactos con síntomas similares y los cambios entre consultas. También es importante registrar episodios respiratorios previos y distinguir los síntomas referidos por el paciente de los hallazgos confirmados por el profesional. La presencia de estos síntomas no permite establecer por sí sola un diagnóstico específico ni su gravedad, lo cual requiere valoración profesional."
+    },
+    {
+        "id": "BC002",
+        "categoria": "anamnesis",
+        "tema": "gastroenteritis_aguda",
+        "contenido": "La gastroenteritis aguda es una afección que compromete el tracto digestivo y suele referirse mediante diarrea, vómitos, náuseas, dolor abdominal y fiebre. En la anamnesis resulta útil documentar la fecha de inicio, el número aproximado de deposiciones o vómitos referidos, la consistencia descrita, la tolerancia a líquidos y alimentos, y la presencia de otras personas con síntomas similares. Al comparar consultas se debe observar si los síntomas persisten, cambian o aparecen nuevos, y si el registro menciona signos de pérdida de líquidos. Estos datos son referidos y no determinan por sí solos la causa ni la gravedad, que deben ser valoradas por el profesional de salud."
+    },
+    {
+        "id": "BC003",
+        "categoria": "anamnesis",
+        "tema": "alergia_medicamentosa_referida",
+        "contenido": "La alergia medicamentosa referida es la reacción adversa atribuida por el paciente a un fármaco, como erupción cutánea, picazón, hinchazón de labios o rostro, o dificultad para respirar. En la anamnesis se debe registrar el nombre del medicamento, la reacción descrita, la fecha aproximada, la vía de administración y si fue confirmada por un profesional. Al comparar registros, es importante verificar si el dato aparece en todas las atenciones y si su descripción cambia. Una alergia referida no equivale a una alergia confirmada, y la ausencia de mención no debe interpretarse como ausencia de alergias. La clasificación de la reacción corresponde al profesional de salud."
+    },
+    {
+        "id": "BC004",
+        "categoria": "anamnesis",
+        "tema": "rinitis_alergica",
+        "contenido": "La rinitis alergica es una afección que se asocia a estornudos repetidos, congestión o secreción nasal, picazón nasal u ocular y lagrimeo, que a veces se relatan en épocas o ambientes determinados. En la anamnesis conviene registrar la frecuencia de los episodios, su duración, los desencadenantes referidos por el paciente, los antecedentes personales o familiares de alergia y los episodios en consultas previas. Para el seguimiento se comparan la recurrencia y los cambios en las manifestaciones descritas. Un desencadenante referido por el paciente no constituye una causa confirmada, y distinguir esta condición de una infección respiratoria requiere valoración profesional."
+    },
+    {
+        "id": "BC005",
+        "categoria": "anamnesis",
+        "tema": "asma_bronquial_sintomas_referidos",
+        "contenido": "El asma bronquial es una enfermedad respiratoria crónica que puede relatarse mediante episodios de tos, silbidos al respirar, opresión en el pecho y dificultad respiratoria, en ocasiones con predominio nocturno o ante ciertos desencadenantes. En la anamnesis se debe documentar la frecuencia de los episodios, su duración, los factores referidos que los preceden, los antecedentes de atopia personal o familiar y las atenciones o ingresos previos por síntomas similares. Para el seguimiento se comparan la frecuencia y las características de los episodios entre fechas. Estos datos son referidos y no bastan para confirmar la enfermedad ni valorar su control, lo cual corresponde al profesional."
+    },
+    {
+        "id": "BC006",
+        "categoria": "anamnesis",
+        "tema": "cefalea_recurrente",
+        "contenido": "La cefalea recurrente es el dolor de cabeza que se presenta en episodios repetidos a lo largo del tiempo. En la anamnesis resulta útil registrar la localización referida, el tipo de dolor descrito, la duración de cada episodio, la frecuencia, los síntomas que lo acompañan, los factores que el paciente asocia y los antecedentes familiares de dolores similares. Al comparar consultas se observa si el patrón descrito se mantiene o cambia, y si aparecen síntomas nuevos. La descripción del paciente no permite por sí sola clasificar el tipo de cefalea ni su causa, y los cambios llamativos en el patrón referido requieren valoración profesional."
+    },
+    {
+        "id": "BC007",
+        "categoria": "anamnesis",
+        "tema": "infeccion_urinaria_sintomas_referidos",
+        "contenido": "La infección urinaria es una afección del tracto urinario que suele referirse mediante ardor al orinar, aumento de la frecuencia urinaria, urgencia, dolor en el bajo vientre o la espalda, y a veces fiebre. En la anamnesis se deben documentar la fecha de inicio, la duración, la evolución de los síntomas, los episodios previos similares y los antecedentes personales relacionados. Al comparar consultas es importante observar si los síntomas persisten, desaparecen o reaparecen, e identificar la recurrencia. Estos datos son referidos y no confirman por sí mismos la infección, para lo cual se requiere la valoración y los estudios que determine el profesional de salud."
+    },
+    {
+        "id": "BC008",
+        "categoria": "anamnesis",
+        "tema": "diabetes_mellitus_antecedente_personal",
+        "contenido": "La diabetes mellitus es una enfermedad crónica que puede aparecer en la anamnesis como antecedente personal o como síntoma referido, por ejemplo aumento de la sed, de la micción o del apetito, cansancio o pérdida de peso. Se debe registrar si el diagnóstico consta como confirmado por un profesional, la fecha en que se mencionó por primera vez, las atenciones donde reaparece y si el paciente refiere controles o complicaciones previas. Al comparar consultas, los síntomas nuevos se presentan como contexto sin atribuirlos a la enfermedad si el registro no lo establece. Una mención aislada del paciente no equivale a un diagnóstico documentado."
+    },
+    {
+        "id": "BC009",
+        "categoria": "anamnesis",
+        "tema": "hipertension_arterial_antecedentes_familiares",
+        "contenido": "La hipertensión arterial es una condición crónica frecuente que puede aparecer en los antecedentes familiares del paciente, por ejemplo en padres o hermanos. En la anamnesis se debe registrar el parentesco, la condición mencionada y la fuente de la información, que suele ser referida por el paciente. Este dato debe mantenerse separado de los antecedentes personales y no equivale a que el paciente padezca la enfermedad. Al analizar registros, se debe verificar si el antecedente familiar se repite o cambia entre consultas, y si existen antecedentes personales documentados. Su relevancia clínica para el paciente debe ser valorada por el profesional de salud."
+    },
+    {
+        "id": "BC010",
+        "categoria": "anamnesis",
+        "tema": "dolor_abdominal_recurrente",
+        "contenido": "El dolor abdominal recurrente es la molestia en el abdomen que se presenta en varios episodios a lo largo del tiempo. En la anamnesis se deben documentar la localización referida, el tipo de dolor descrito, la fecha de inicio, la frecuencia, la duración de cada episodio, la relación que el paciente menciona con las comidas, y los síntomas asociados como náuseas, vómitos o cambios en las deposiciones. Al comparar consultas se observa si la localización o las características varían y si aparecen síntomas nuevos. Estos datos son referidos y no permiten concluir una causa específica, por lo que requieren valoración y examen por el profesional de salud."
+    }
+    ,
+        {
+        "id": "BC011",
+        "categoria": "historia_clinica",
+        "tema": "hipertension_arterial",
+        "contenido": "La hipertensión arterial es una condición crónica relacionada con cifras de presión arterial sostenidamente elevadas. En la historia clínica puede constar como antecedente personal, junto con la fecha de registro, las mediciones de presión arterial de distintas atenciones y los tratamientos asociados. Para analizar el caso se deben ordenar las mediciones por fecha, identificar si el diagnóstico fue consignado por un profesional o solo referido por el paciente, y registrar las comorbilidades mencionadas. Una medición aislada no permite concluir control o descontrol de la enfermedad, y la valoración del curso clínico corresponde al profesional de salud."
+    },
+    {
+        "id": "BC012",
+        "categoria": "historia_clinica",
+        "tema": "diabetes_mellitus_tipo_2",
+        "contenido": "La diabetes mellitus tipo 2 es una enfermedad crónica del metabolismo de la glucosa que suele requerir seguimiento prolongado. En la historia clínica pueden constar la fecha del primer registro, los resultados de laboratorio documentados, el peso, los controles periódicos y las complicaciones mencionadas. Para el análisis se deben comparar los resultados y controles de distintas fechas, indicando la unidad y la fuente de cada dato, y distinguir el diagnóstico documentado de la simple mención del paciente. No deben inferirse complicaciones ni nivel de control sin registro explícito, y su valoración corresponde al profesional."
+    },
+    {
+        "id": "BC013",
+        "categoria": "historia_clinica",
+        "tema": "asma_bronquial_cronica",
+        "contenido": "El asma bronquial es una enfermedad respiratoria crónica con episodios recurrentes de obstrucción de las vías aéreas. En la historia clínica pueden aparecer registros de crisis previas, atenciones de urgencia, ingresos hospitalarios, desencadenantes anotados y antecedentes de alergias. Para el análisis conviene ubicar cronológicamente cada episodio, comparar su frecuencia entre periodos y señalar si el diagnóstico fue consignado por un profesional. La ausencia de registros de crisis recientes no demuestra que la enfermedad esté controlada, solo que no constan. La valoración del control corresponde al profesional de salud."
+    },
+    {
+        "id": "BC014",
+        "categoria": "historia_clinica",
+        "tema": "enfermedad_pulmonar_obstructiva_cronica",
+        "contenido": "La enfermedad pulmonar obstructiva crónica es una afección respiratoria de curso prolongado que puede asociarse a tos persistente, expectoración y falta de aire. En la historia clínica son relevantes los antecedentes de tabaquismo o exposición a humo, con su duración cuando se documenta, los episodios de empeoramiento registrados y las hospitalizaciones previas. Para el análisis se comparan las atenciones respiratorias a lo largo del tiempo y se verifica si existen estudios de función pulmonar anotados, citando fecha y fuente. No debe asumirse el diagnóstico solo por el tabaquismo, y la interpretación corresponde al profesional."
+    },
+    {
+        "id": "BC015",
+        "categoria": "historia_clinica",
+        "tema": "apendicectomia_antecedente_quirurgico",
+        "contenido": "La apendicectomía es la extirpación quirúrgica del apéndice y puede figurar en los antecedentes quirúrgicos del paciente. En la historia clínica se debe registrar la fecha de la intervención, el centro donde se realizó, el motivo documentado y las complicaciones posoperatorias si se mencionan. Para el análisis, este antecedente sirve de contexto ante consultas posteriores por molestias abdominales, sin establecer relación entre ambos eventos a menos que el registro lo indique. Si la fecha o el detalle no constan, debe señalarse como información incompleta, y su relevancia clínica debe valorarla el profesional de salud."
+    },
+    {
+        "id": "BC016",
+        "categoria": "historia_clinica",
+        "tema": "cesarea_antecedente_obstetrico_quirurgico",
+        "contenido": "La cesárea es una intervención quirúrgica obstétrica que puede constar entre los antecedentes quirúrgicos y gineco-obstétricos de una paciente. En la historia clínica se debe registrar la fecha, el centro de atención, el número de gestaciones y partos mencionados y las complicaciones documentadas. Para el análisis se separan los antecedentes obstétricos de las condiciones crónicas y se ubican cronológicamente. La falta de detalle sobre indicaciones o evolución debe señalarse como información no registrada, sin suponerla. La relevancia de este antecedente para nuevas atenciones debe valorarla el profesional de salud."
+    },
+    {
+        "id": "BC017",
+        "categoria": "historia_clinica",
+        "tema": "insuficiencia_cardiaca_cronica",
+        "contenido": "La insuficiencia cardíaca crónica es una condición en la que el corazón tiene dificultad para cumplir su función de bombeo, lo que puede asociarse a falta de aire, cansancio e hinchazón de las piernas. En la historia clínica pueden constar estudios cardiológicos, peso en distintas fechas, antecedentes de hipertensión o enfermedad cardíaca e ingresos previos. Para el análisis se comparan los registros de síntomas, peso y signos entre atenciones, indicando fecha y fuente. Estos datos no permiten por sí solos afirmar descompensación ni estabilidad, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC018",
+        "categoria": "historia_clinica",
+        "tema": "enfermedad_renal_cronica",
+        "contenido": "La enfermedad renal crónica es una alteración persistente de la función de los riñones que suele documentarse con estudios de laboratorio repetidos en el tiempo. En la historia clínica pueden constar resultados de creatinina u otros exámenes, antecedentes de hipertensión o diabetes, tratamientos registrados y controles con especialista. Para el análisis se ordenan los resultados por fecha, con sus unidades y laboratorios, y se identifica si existe diagnóstico consignado por un profesional. No deben inventarse estadios ni valores de referencia, y la valoración de la función renal corresponde al profesional de salud."
+    },
+    {
+        "id": "BC019",
+        "categoria": "historia_clinica",
+        "tema": "hipotiroidismo",
+        "contenido": "El hipotiroidismo es una condición en la que la glándula tiroides produce menos hormona de la necesaria, y suele seguirse con estudios de laboratorio periódicos. En la historia clínica pueden aparecer síntomas referidos como cansancio, intolerancia al frío o cambios de peso, junto con resultados hormonales de distintas fechas y registros de medicación. Para el análisis se comparan los resultados y las menciones a lo largo del tiempo, y se distingue el diagnóstico documentado del síntoma aislado. Los síntomas inespecíficos no confirman la condición, y la interpretación de resultados corresponde al profesional de salud."
+    },
+    {
+        "id": "BC020",
+        "categoria": "historia_clinica",
+        "tema": "dislipidemia_registrada",
+        "contenido": "La dislipidemia es una alteración de los niveles de lípidos en sangre que se identifica mediante estudios de laboratorio. En la historia clínica pueden constar perfiles lipídicos de distintas fechas, antecedentes familiares de enfermedad cardiovascular, peso y otras condiciones asociadas como diabetes o hipertensión. Para el análisis se ordenan los resultados cronológicamente con sus unidades, se señalan los estudios faltantes y se distingue el diagnóstico documentado de la mención referida. No se deben aplicar valores de referencia no consignados en el registro ni deducir riesgo cardiovascular, lo cual corresponde al profesional de salud."
+    },
+    {
+        "id": "BC021",
+        "categoria": "hospitalizacion",
+        "tema": "neumonia_adquirida_en_la_comunidad",
+        "contenido": "La neumonía adquirida en la comunidad es una infección de los pulmones que puede motivar ingreso hospitalario y suele registrarse con fiebre, tos, expectoración y dificultad respiratoria. En la hospitalización se documentan la fecha de ingreso, los signos vitales, los hallazgos de examen respiratorio, los estudios de imagen o laboratorio solicitados y la evolución diaria. Para el análisis se ordenan las notas por fecha, se comparan signos vitales y síntomas entre días y se identifica lo registrado al egreso. No debe afirmarse mejoría sin consignación del profesional ni inferir la causa del cuadro."
+    },
+    {
+        "id": "BC022",
+        "categoria": "hospitalizacion",
+        "tema": "deshidratacion_por_gastroenteritis",
+        "contenido": "La deshidratación asociada a gastroenteritis es la pérdida de líquidos por vómitos o diarrea que puede requerir observación o ingreso hospitalario. En el registro pueden constar el tiempo de evolución, la tolerancia a líquidos, signos vitales, descripción del estado de hidratación por el profesional y resultados de laboratorio si se solicitaron. Para el análisis se comparan los datos entre el ingreso, los días de estancia y el egreso, indicando fechas y fuentes. No deben inventarse grados de deshidratación ni valores de referencia, y la valoración de la gravedad y la evolución corresponde al profesional."
+    },
+    {
+        "id": "BC023",
+        "categoria": "hospitalizacion",
+        "tema": "crisis_asmatica_hospitalizada",
+        "contenido": "La crisis asmática es un episodio agudo de dificultad respiratoria en una persona con asma que puede requerir atención hospitalaria. En el registro de hospitalización pueden constar el motivo de ingreso, los desencadenantes mencionados, los signos vitales, la descripción del examen respiratorio y los cambios anotados durante la estancia. Para el análisis se ordenan las notas por fecha, se identifican ingresos previos por episodios similares y se comparan las condiciones de egreso entre hospitalizaciones. La frecuencia de ingresos no permite por sí sola calificar el control del asma, lo cual corresponde al profesional de salud."
+    },
+    {
+        "id": "BC024",
+        "categoria": "hospitalizacion",
+        "tema": "pielonefritis_infeccion_urinaria_alta",
+        "contenido": "La pielonefritis es una infección del riñón que puede acompañarse de fiebre, dolor lumbar y síntomas urinarios, y en ocasiones requiere hospitalización. En el registro pueden constar la fecha de ingreso, antecedentes de infecciones urinarias previas, signos vitales, resultados de laboratorio y urocultivo si se solicitaron, y la evolución anotada. Para el análisis se comparan los datos entre el ingreso y el egreso, y con episodios urinarios anteriores, indicando fechas y fuentes. No debe asumirse el microorganismo ni la relación con episodios previos sin documentación, y su valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC025",
+        "categoria": "hospitalizacion",
+        "tema": "descompensacion_de_diabetes_mellitus",
+        "contenido": "La descompensación de la diabetes mellitus es una situación en la que el paciente con diabetes presenta alteraciones que pueden motivar hospitalización, como sed intensa, aumento de la micción, vómitos o decaimiento referidos. En el registro pueden constar glucemias documentadas, signos vitales, estado de conciencia descrito, tratamientos administrados y la evolución diaria. Para el análisis se ordenan los valores por fecha y hora con sus unidades y se comparan con los de atenciones previas. No se deben inventar valores de referencia ni inferir la causa del episodio, y la valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC026",
+        "categoria": "hospitalizacion",
+        "tema": "crisis_hipertensiva",
+        "contenido": "La crisis hipertensiva es una situación de elevación marcada de la presión arterial que puede requerir atención hospitalaria, a veces con síntomas como dolor de cabeza, mareo o molestias en el pecho. En el registro de hospitalización pueden constar las mediciones de presión arterial seriadas, los síntomas referidos, los hallazgos del examen y el antecedente de hipertensión. Para el análisis se ordenan las mediciones por fecha y hora con su unidad, y se comparan con las de consultas previas. Una medición aislada no define la gravedad ni la causa del episodio, lo cual corresponde al profesional."
+    },
+    {
+        "id": "BC027",
+        "categoria": "hospitalizacion",
+        "tema": "insuficiencia_cardiaca_descompensada",
+        "contenido": "La insuficiencia cardíaca descompensada es el empeoramiento de los síntomas en una persona con insuficiencia cardíaca previa, como falta de aire, hinchazón de las piernas o cansancio, que puede requerir ingreso. En el registro pueden constar el peso diario, los signos vitales, la descripción de edema y de ruidos respiratorios, y los estudios solicitados. Para el análisis se comparan estos datos entre el ingreso, los días de estancia y el egreso, y con hospitalizaciones anteriores. No deben afirmarse mejoría ni causa del empeoramiento sin consignación explícita del profesional de salud."
+    },
+    {
+        "id": "BC028",
+        "categoria": "hospitalizacion",
+        "tema": "apendicitis_aguda_con_manejo_quirurgico",
+        "contenido": "La apendicitis aguda es una inflamación del apéndice que suele causar dolor abdominal, náuseas y fiebre, y con frecuencia motiva ingreso y valoración quirúrgica. En el registro pueden constar el inicio de los síntomas, los hallazgos del examen abdominal, estudios de laboratorio e imagen, la fecha de una eventual intervención y la evolución posoperatoria anotada. Para el análisis se ordena la secuencia de eventos con sus fechas y se identifican complicaciones solo si están documentadas. No debe concluirse el diagnóstico a partir de los síntomas, y la interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC029",
+        "categoria": "hospitalizacion",
+        "tema": "exacerbacion_de_epoc",
+        "contenido": "La exacerbación de la enfermedad pulmonar obstructiva crónica es un empeoramiento agudo de los síntomas respiratorios, como la tos, la expectoración o la falta de aire, que puede requerir hospitalización. En el registro pueden constar antecedentes de tabaquismo, ingresos previos, signos vitales, descripción del examen respiratorio y cambios durante la estancia. Para el análisis se comparan los datos entre el ingreso y el egreso, y con hospitalizaciones anteriores por causas similares, indicando fechas. El número de ingresos no permite por sí solo calificar la gravedad, lo cual corresponde al profesional."
+    },
+    {
+        "id": "BC030",
+        "categoria": "hospitalizacion",
+        "tema": "celulitis_infecciosa",
+        "contenido": "La celulitis es una infección de la piel y del tejido subcutáneo que puede manifestarse con enrojecimiento, calor, hinchazón y dolor en la zona afectada, y en algunos casos requiere hospitalización. En el registro pueden constar la localización, la extensión descrita, la fecha de inicio, la fiebre si existe, los antecedentes de diabetes u otras condiciones y la evolución anotada día a día. Para el análisis se comparan las descripciones de la lesión entre fechas, citando la fuente. No debe inferirse el agente causal ni la relación con otras enfermedades sin documentación, y la valoración corresponde al profesional de salud."
+    }
+    ,
+        {
+        "id": "BC031",
+        "categoria": "examen_fisico",
+        "tema": "fiebre_en_examen_fisico",
+        "contenido": "La fiebre es una elevación de la temperatura corporal que puede registrarse durante el examen físico o referirse previamente por el paciente. En los registros conviene distinguir la temperatura medida de la sensación febril referida, anotando fecha, hora, sitio de medición y unidad. Para el análisis se comparan las mediciones entre atenciones y la presencia de síntomas asociados descritos. La fiebre es un dato inespecífico: no permite identificar la causa ni la gravedad, y la ausencia de medición no debe interpretarse como ausencia de fiebre. Su valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC032",
+        "categoria": "examen_fisico",
+        "tema": "taquipnea_y_dificultad_respiratoria",
+        "contenido": "La dificultad respiratoria puede describirse en el examen físico mediante el aumento de la frecuencia respiratoria, el uso de músculos accesorios, la dificultad para hablar o el aleteo nasal, según lo observe el profesional. En los registros se deben anotar la frecuencia respiratoria con su fecha y hora, y las descripciones del patrón respiratorio. Para el análisis se comparan estos datos entre evaluaciones y con los síntomas referidos. No deben inventarse valores de referencia ni inferirse la causa; la interpretación de estos hallazgos y su gravedad corresponde al profesional de salud."
+    },
+    {
+        "id": "BC033",
+        "categoria": "examen_fisico",
+        "tema": "sibilancias_a_la_auscultacion_pulmonar",
+        "contenido": "Las sibilancias son ruidos respiratorios que el profesional puede describir durante la auscultación pulmonar, y se mencionan con frecuencia en registros de pacientes con síntomas respiratorios o antecedente de asma. Se debe documentar si el hallazgo es difuso o localizado, la fecha de la evaluación y si se repite en consultas sucesivas. Al comparar registros, la ausencia de mención no equivale a auscultación sin hallazgos. Las sibilancias no confirman por sí solas una enfermedad específica, y su significado clínico debe ser valorado por el profesional de salud."
+    },
+    {
+        "id": "BC034",
+        "categoria": "examen_fisico",
+        "tema": "crepitantes_pulmonares_a_la_auscultacion",
+        "contenido": "Los crepitantes son ruidos pulmonares que pueden ser descritos durante la auscultación, a veces en pacientes con tos, fiebre o falta de aire. En los registros se debe anotar la zona del tórax donde se describieron, si es unilateral o bilateral, y la fecha de la evaluación. Para el seguimiento se comparan las descripciones entre exámenes, considerando que la redacción puede variar entre profesionales. Este hallazgo no permite afirmar un diagnóstico como neumonía ni establecer causa, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC035",
+        "categoria": "examen_fisico",
+        "tema": "dolor_abdominal_a_la_palpacion",
+        "contenido": "El dolor a la palpación abdominal es un hallazgo que el profesional puede registrar al explorar una región específica del abdomen. En los registros se debe anotar la localización, la extensión descrita, si hay signos de defensa o rebote mencionados explícitamente y la fecha del examen. Para el análisis se comparan las descripciones entre evaluaciones sucesivas, distinguiendo el dolor referido por el paciente del hallazgo observado. Una región abdominal no descrita no debe asumirse sin hallazgos. La causa y la relevancia del dolor deben ser valoradas por el profesional de salud."
+    },
+    {
+        "id": "BC036",
+        "categoria": "examen_fisico",
+        "tema": "edema_de_miembros_inferiores",
+        "contenido": "El edema de miembros inferiores es la hinchazón de las piernas o los tobillos que puede describirse en el examen físico, por ejemplo en personas con enfermedades cardíacas, renales o circulatorias. En los registros se debe anotar si es unilateral o bilateral, su extensión descrita, la presencia de otros signos mencionados y la fecha de cada evaluación. Para el seguimiento se comparan las descripciones y el peso registrado entre fechas. El edema no permite por sí solo atribuir una causa ni inferir una enfermedad específica, lo cual corresponde al profesional de salud."
+    },
+    {
+        "id": "BC037",
+        "categoria": "examen_fisico",
+        "tema": "signos_de_deshidratacion",
+        "contenido": "La deshidratación puede reflejarse en el examen físico mediante hallazgos como sequedad de mucosas, piel con menor elasticidad, ojos hundidos o cambios en la frecuencia cardíaca y la presión arterial, según los describa el profesional. En los registros se debe anotar cada hallazgo con su fecha y la hora de evaluación, junto con el contexto referido de vómitos, diarrea o baja ingesta. Para el análisis se comparan los datos entre evaluaciones. No deben inventarse grados de deshidratación, y su valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC038",
+        "categoria": "examen_fisico",
+        "tema": "presion_arterial_elevada_en_consulta",
+        "contenido": "Una medición de presión arterial elevada puede constar en el examen físico de una consulta, con o sin antecedente de hipertensión. En los registros se deben anotar ambos valores con su unidad, la fecha, la hora, el brazo utilizado y la posición del paciente cuando conste, además de si se repitió la medición. Para el análisis se ordenan las mediciones cronológicamente. Un valor aislado no permite diagnosticar hipertensión ni valorar su control, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC039",
+        "categoria": "examen_fisico",
+        "tema": "exploracion_del_pie_en_diabetes",
+        "contenido": "En personas con diabetes mellitus registrada, el examen físico puede incluir la inspección del pie, con descripciones de la piel, las uñas, la presencia de lesiones, la sensibilidad o los pulsos, según lo anote el profesional. En los registros se deben documentar los hallazgos por fecha y lateralidad. Para el seguimiento se comparan las descripciones entre evaluaciones. Si el pie no fue descrito en una consulta, no debe asumirse que fue examinado sin hallazgos, y la relación de los hallazgos con la enfermedad debe valorarla el profesional."
+    },
+    {
+        "id": "BC040",
+        "categoria": "examen_fisico",
+        "tema": "saturacion_de_oxigeno_y_cianosis",
+        "contenido": "La saturación de oxígeno y la presencia de cianosis pueden describirse en el examen físico de pacientes con síntomas respiratorios o cardíacos. En los registros se debe anotar el valor de saturación con su unidad, la fecha, la hora y si fue medido en reposo o con apoyo de oxígeno cuando conste, además de la descripción del color de piel y mucosas por el profesional. Para el análisis se comparan los datos entre evaluaciones. No deben inventarse valores de referencia, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC041",
+        "categoria": "medicacion",
+        "tema": "tratamiento_antihipertensivo_registrado",
+        "contenido": "En pacientes con hipertensión arterial registrada, la medicación documentada puede incluir uno o varios fármacos antihipertensivos, con nombre, presentación, frecuencia y fecha de registro. Para el análisis se contrastan los medicamentos de cada atención junto con las mediciones de presión arterial de las mismas fechas, sin establecer causalidad entre ambos. Se debe diferenciar el medicamento indicado, el referido por el paciente y el administrado en internamiento. Los cambios deben presentarse como diferencias documentadas, y su pertinencia corresponde al profesional de salud."
+    },
+    {
+        "id": "BC042",
+        "categoria": "medicacion",
+        "tema": "tratamiento_antidiabetico_oral_registrado",
+        "contenido": "En pacientes con diabetes mellitus registrada, la medicación puede incluir antidiabéticos orales documentados con nombre, frecuencia y fecha. Para el análisis se comparan los medicamentos registrados entre atenciones, junto con los resultados de glucemia o laboratorio de las mismas fechas, sin atribuir cambios en estos resultados al tratamiento a menos que el registro lo indique. Que un medicamento deje de aparecer no implica suspensión, y los datos incompletos deben señalarse. La valoración del tratamiento corresponde al profesional de salud."
+    },
+    {
+        "id": "BC043",
+        "categoria": "medicacion",
+        "tema": "insulina_registrada_y_cambios_de_esquema",
+        "contenido": "El uso de insulina puede constar en la medicación de pacientes con diabetes mellitus, con tipo de insulina, frecuencia y fecha de registro, tanto en consulta como durante la hospitalización. Para el análisis se compara el esquema documentado entre fechas, señalando incorporaciones, cambios y diferencias entre lo administrado en internamiento y lo indicado al egreso. No debe suponerse el motivo de un cambio ni inferirse el control de la enfermedad. Los datos faltantes deben señalarse, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC044",
+        "categoria": "medicacion",
+        "tema": "inhaladores_en_asma_y_epoc",
+        "contenido": "En pacientes con asma o enfermedad pulmonar obstructiva crónica, la medicación registrada puede incluir tratamientos inhalados con su nombre, frecuencia y fecha, y diferenciar los de uso habitual de los de uso en episodios agudos. Para el análisis se comparan los medicamentos documentados entre atenciones y con la frecuencia de crisis registradas, sin atribuir cambios en los síntomas al tratamiento salvo que el registro lo indique. La falta de mención no implica que no se usen, y su valoración corresponde al profesional."
+    },
+    {
+        "id": "BC045",
+        "categoria": "medicacion",
+        "tema": "antibioticos_en_infecciones_registradas",
+        "contenido": "Durante el seguimiento de infecciones como las respiratorias, urinarias o de piel, pueden constar antibióticos en el registro de medicación, con nombre, fecha de inicio y duración documentada. Para el análisis se comparan los tratamientos de episodios sucesivos, incluyendo recurrencias y los intervalos entre ellos, sin asumir que el tratamiento se completó si no existe registro. No debe inferirse la efectividad del tratamiento ni el agente causal, y la valoración de estos datos corresponde al profesional de salud."
+    },
+    {
+        "id": "BC046",
+        "categoria": "medicacion",
+        "tema": "alergia_a_penicilinas_registrada",
+        "contenido": "La alergia a penicilinas es una de las alergias medicamentosas que con más frecuencia se registra en la historia clínica. Se debe documentar la reacción descrita, la fecha aproximada, si fue confirmada por un profesional o solo referida, y si coincide en todas las atenciones. Al revisar la medicación, el sistema debe señalar cualquier discrepancia entre la alergia registrada y los medicamentos documentados, sin juzgar la indicación ni afirmar que hubo exposición. La interpretación y la conducta corresponden al profesional de salud."
+    },
+    {
+        "id": "BC047",
+        "categoria": "medicacion",
+        "tema": "anticoagulacion_registrada",
+        "contenido": "El tratamiento anticoagulante puede constar en la medicación de pacientes con ciertas condiciones cardiovasculares o antecedentes de eventos trombóticos. En los registros se deben anotar el medicamento, la fecha de inicio documentada, la frecuencia y los controles de laboratorio asociados si se mencionan. Para el análisis se comparan los registros entre fechas, señalando cambios o interrupciones solo cuando estén explícitos, y antes de procedimientos o ingresos. No deben inferirse indicaciones ni riesgos, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC048",
+        "categoria": "medicacion",
+        "tema": "uso_de_antiinflamatorios_y_analgesicos_referido",
+        "contenido": "El uso de analgésicos y antiinflamatorios suele referirse por el paciente en la anamnesis, incluso sin indicación médica, y puede no figurar en los registros formales. Se debe documentar el medicamento mencionado, la frecuencia referida, el motivo y el periodo de uso, distinguiéndolo de la medicación prescrita. Para el análisis se compara con síntomas como dolor abdominal o cefalea de la misma fecha, sin establecer causalidad. La información referida no está verificada, y su relevancia debe valorarla el profesional de salud."
+    },
+    {
+        "id": "BC049",
+        "categoria": "medicacion",
+        "tema": "medicamento_suspendido_por_reaccion_adversa",
+        "contenido": "Un medicamento puede registrarse como suspendido por una reacción adversa atribuida, por ejemplo erupción, molestias digestivas u otros síntomas. En el registro se debe anotar el medicamento, la fecha de suspensión, el motivo documentado y quién lo consignó. Para el análisis se distingue la suspensión explícita de la simple ausencia del fármaco en una atención posterior, y se verifica que la reacción conste en el apartado de alergias o antecedentes. No debe inferirse una alergia confirmada, y su valoración corresponde al profesional."
+    },
+    {
+        "id": "BC050",
+        "categoria": "medicacion",
+        "tema": "polifarmacia_y_discrepancias_en_enfermedades_cronicas",
+        "contenido": "En pacientes con varias enfermedades crónicas pueden coexistir múltiples medicamentos en los registros, lo que facilita discrepancias entre listas de fechas o fuentes distintas, por ejemplo entre la medicación previa al ingreso, la administrada en hospitalización y la indicada al egreso. El sistema debe presentar cada lista con su fecha y fuente y señalar diferencias de nombre, dosis, frecuencia o presencia, sin resolverlas por suposición. No debe valorar combinaciones ni sugerir ajustes; su revisión corresponde al profesional de salud."
+    },
+    {
+        "id": "BC051",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "persistencia_de_tos_entre_consultas",
+        "contenido": "La tos es un síntoma frecuente que puede persistir o repetirse a lo largo de varias consultas. Para el seguimiento se comparan la fecha de inicio, la duración referida, sus características descritas, los síntomas asociados y los hallazgos de la auscultación en cada fecha. Se debe diferenciar un síntoma que continúa mencionándose de uno que no vuelve a registrarse, pues la omisión no demuestra resolución. La persistencia no permite atribuir una causa específica, y su valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC052",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "recurrencia_de_infecciones_urinarias",
+        "contenido": "Las infecciones urinarias pueden repetirse en un mismo paciente a lo largo del tiempo. Para el seguimiento se ubican en una línea cronológica los episodios con sus síntomas referidos, los resultados de laboratorio mencionados y los tratamientos registrados, calculando el intervalo entre ellos solo cuando las fechas consten. No debe afirmarse que un episodio sea recaída del anterior sin documentación. La recurrencia observada en los registros requiere valoración profesional para determinar su significado clínico."
+    },
+    {
+        "id": "BC053",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "evolucion_de_fiebre_en_infeccion_respiratoria",
+        "contenido": "En el seguimiento de una infección respiratoria, la fiebre puede aparecer en varios registros con distinta temperatura medida o referida. Se deben ordenar las mediciones por fecha y hora, anotar la unidad y distinguir la fiebre referida de la medida. Para el análisis se comparan estas mediciones con otros síntomas y hallazgos de las mismas fechas. Que la fiebre deje de mencionarse no demuestra su desaparición, solo que no consta. La interpretación de la evolución corresponde al profesional de salud."
+    },
+    {
+        "id": "BC054",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "variaciones_de_presion_arterial_en_hipertension",
+        "contenido": "En un paciente con hipertensión arterial registrada, las mediciones de presión arterial pueden variar entre consultas. Para el seguimiento se ordenan los valores por fecha y hora, con unidad, posición y contexto de la medición cuando consten, y se ubican junto a los cambios de medicación documentados. Se describen las diferencias numéricas sin calificarlas como mejoría o empeoramiento. Las mediciones ausentes limitan la comparación, y la valoración del control de la enfermedad corresponde al profesional de salud."
+    },
+    {
+        "id": "BC055",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "evolucion_de_glucemias_en_diabetes",
+        "contenido": "En pacientes con diabetes mellitus, los resultados de glucosa o de otros estudios metabólicos pueden constar en varias fechas. Para el seguimiento se ordenan por fecha con su unidad, el laboratorio y las condiciones de toma si se mencionan, y se ubican junto aos cambios de medicación y los síntomas referidos. Se describen las diferencias entre mediciones sin concluir control ni complicaciones. Los resultados no comparables o ausentes deben señalarse, y su interpretación corresponde al profesional de salud."
+    },
+    {
+        "id": "BC056",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "evolucion_de_peso_y_edema_en_insuficiencia_cardiaca",
+        "contenido": "En pacientes con insuficiencia cardíaca registrada, el peso, la descripción del edema y los síntomas de falta de aire pueden variar entre atenciones. Para el seguimiento se ordenan estos datos cronológicamente con sus unidades y se ubican junto a los cambios de medicación y las hospitalizaciones documentadas. Se describen las diferencias sin afirmar descompensación ni estabilidad, y se señalan las mediciones faltantes. La interpretación del curso clínico corresponde al profesional de salud."
+    },
+    {
+        "id": "BC057",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "frecuencia_de_crisis_asmaticas_en_el_tiempo",
+        "contenido": "En el seguimiento del asma se puede comparar la frecuencia de crisis o atenciones de urgencia registradas entre distintos periodos, junto con los desencadenantes mencionados y los ingresos hospitalarios. El sistema debe contar solo los episodios documentados, indicar el periodo considerado y señalar los lapsos sin registros. Una menor cantidad de episodios registrados no demuestra que haya mejor control, pues puede deberse a falta de documentación. La valoración del control del asma corresponde al profesional de salud."
+    },
+    {
+        "id": "BC058",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "evolucion_posoperatoria_tras_apendicectomia",
+        "contenido": "Tras una apendicectomía, los registros posteriores pueden incluir síntomas como dolor, descripción de la herida y la reincorporación a las actividades. Para el seguimiento se ordenan las notas por fecha desde la intervención, comparando el dolor referido, los hallazgos del examen abdominal y de la herida, y los signos vitales documentados. Solo se señalan complicaciones si el registro las consigna. La falta de consultas posteriores no demuestra buena evolución, y su valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC059",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "modificaciones_de_tratamiento_en_enfermedad_cronica",
+        "contenido": "En enfermedades crónicas como diabetes, hipertensión o asma, el tratamiento puede modificarse a lo largo del tiempo. El sistema debe construir una línea cronológica con las incorporaciones, cambios de dosis o frecuencia y suspensiones explícitas, junto con los síntomas y mediciones de cada fecha. Debe diferenciar los cambios documentados de las simples omisiones del registro y señalar las discrepancias entre fuentes. No debe asumir el motivo de un cambio ni su efecto, y su valoración corresponde al profesional de salud."
+    },
+    {
+        "id": "BC060",
+        "categoria": "seguimiento_evolutivo",
+        "tema": "seguimiento_posterior_al_alta_por_neumonia",
+        "contenido": "Tras el alta por una neumonía, los registros posteriores pueden incluir consultas de control, síntomas persistentes o nuevos, exámenes respiratorios y estudios solicitados. Para el seguimiento se comparan los datos al egreso con los de atenciones posteriores, indicando fechas y fuentes, y se señalan los controles previstos que no constan. La falta de registros no demuestra recuperación ni ausencia de seguimiento. No deben inferirse resolución ni recaída sin documentación, y su valoración corresponde al profesional de salud."
+    }
+]

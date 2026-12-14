@@ -1,0 +1,35 @@
+# Backend Spring Boot
+cleon-evo-api/target/
+cleon-evo-api/logs/
+cleon-evo-api/*.log
+
+# Frontend
+**/node_modules/
+cleon-evo-web/dist/
+cleon-evo-web/build/
+
+# Entornos y credenciales
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración local con credenciales
+cleon-evo-api/src/main/resources/application.properties
+
+# Logs
+cleon-evo-api/logs/
+
+# Compilación
+cleon-evo-api/target/

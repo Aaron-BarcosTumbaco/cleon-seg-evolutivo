@@ -1,0 +1,19 @@
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #edf5ff 0%, #f5f8fc 55%, #e6f6f2 100%);
+}
+.login-card { max-width: 440px; border-radius: 1.25rem; }
+.login-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: #e6f0ff;
+  color: #1769d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+.login-card .form-control, .login-card .input-group-text, .login-card .input-group .btn {
+  min-height: 46px;
+}
