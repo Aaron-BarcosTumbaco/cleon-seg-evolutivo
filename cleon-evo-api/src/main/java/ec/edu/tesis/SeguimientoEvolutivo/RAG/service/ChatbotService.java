@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
@@ -72,7 +73,7 @@ public class ChatbotService {
             String conocimiento = construirConocimiento(conocimientos);
 
             if (pregunta.length() + contexto.contenido().length() + conocimiento.length() > LIMITE_CONTEXTO) {
-                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "El historial supera el tamaño de contexto permitido");
+                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "El historial supera el tamaño de contexto permitido");
             }
 
             log.info("Contexto clínico: {} caracteres", contexto.contenido().length());
@@ -110,7 +111,8 @@ public class ChatbotService {
         try {
             inicio = System.nanoTime();
 
-            conocimientos = seleccionarConocimientos(busquedaSemanticaService.buscar(pregunta).stream().filter(c -> !"MTSamples".equalsIgnoreCase(c.categoria())).toList());
+            conocimientos = seleccionarConocimientos(busquedaSemanticaService.buscar(pregunta).stream()
+                    .filter(c -> !"MTSamples".equalsIgnoreCase(c.categoria())).toList());
 
             registrarTiempo("Recuperación semántica", inicio);
 

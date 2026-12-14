@@ -28,6 +28,7 @@ public class BusquedaSemanticaService {
     private final EmbeddingService embeddingService;
     private final BusquedaDatasetClinicoService busquedaDatasetClinicoService;
     private final MongoTemplate mongoTemplate;
+    private final CacheEmbeddingService cacheEmbeddingService;
 
     @Value("${spring.ai.ollama.embedding.options.model}")
     private String modeloEmbedding;
@@ -50,21 +51,10 @@ public class BusquedaSemanticaService {
             "aspectos", "generales", "considerarse", "considerar", "sobre"
     );
 
-    private record DocumentoIndexado(
-            ConocimientoDTO conocimiento,
-            float[] embedding,
-            Set<String> terminosTema,
-            Set<String> terminosContenido
-    ) {
-    }
+    private record DocumentoIndexado(ConocimientoDTO conocimiento, float[] embedding,
+                                    Set<String> terminosTema, Set<String> terminosContenido) {}
 
-    private record Candidato(
-            DocumentoIndexado documento,
-            double similitud,
-            double relevancia,
-            int orden
-    ) {
-    }
+    private record Candidato(DocumentoIndexado documento, double similitud, double relevancia, int orden) {}
 
     @EventListener(ApplicationReadyEvent.class)
     public void prepararIndice() {
@@ -127,9 +117,9 @@ public class BusquedaSemanticaService {
 
         long inicio = System.nanoTime();
 
-        float[] vector = embeddingService.generarEmbedding(pregunta);
+        float[] vector = cacheEmbeddingService.obtenerEmbedding(pregunta);
 
-        log.info("Embedding de la pregunta: {} ms", (System.nanoTime() - inicio) / 1_000_000);
+        log.info("Obtención del embedding de la pregunta: {} ms", (System.nanoTime() - inicio) / 1_000_000);
 
         return vector;
     }
@@ -169,8 +159,7 @@ public class BusquedaSemanticaService {
         log.info("Preparación de consulta vectorial y léxica: {} ms",
                 (System.nanoTime() - inicio) / 1_000_000);
 
-        List<ResultadoSemanticoDTO> resultados = buscarConocimientos(
-                vectorNormalizado, categoria, terminos, seguimiento);
+        List<ResultadoSemanticoDTO> resultados = buscarConocimientos(vectorNormalizado, categoria, terminos, seguimiento);
 
         List<ResultadoSemanticoDTO> combinados = new ArrayList<>(resultados);
 
@@ -184,9 +173,8 @@ public class BusquedaSemanticaService {
         return List.copyOf(combinados);
     }
 
-    private List<ResultadoSemanticoDTO> buscarConocimientos(
-            float[] vectorPregunta, String categoria, Set<String> terminos, boolean seguimiento) {
-
+    private List<ResultadoSemanticoDTO> buscarConocimientos(float[] vectorPregunta, String categoria,
+                                                         Set<String> terminos, boolean seguimiento) {
         List<DocumentoIndexado> indice = documentosVectoriales;
 
         if (topK <= 0 || indice.isEmpty()) {
@@ -195,12 +183,10 @@ public class BusquedaSemanticaService {
 
         long inicio = System.nanoTime();
 
-        Comparator<Candidato> comparador = Comparator
-                .comparingDouble(Candidato::relevancia)
+        Comparator<Candidato> comparador = Comparator.comparingDouble(Candidato::relevancia)
                 .thenComparing(Comparator.comparingInt(Candidato::orden).reversed());
 
-        PriorityQueue<Candidato> mejores = new PriorityQueue<>(
-                Math.min(topK, indice.size()), comparador);
+        PriorityQueue<Candidato> mejores = new PriorityQueue<>(Math.min(topK, indice.size()), comparador);
 
         int comparados = 0;
         int coincidencias = 0;
@@ -233,9 +219,7 @@ public class BusquedaSemanticaService {
             }
         }
 
-        List<Candidato> seleccionados = mejores.stream()
-                .sorted(comparador.reversed())
-                .toList();
+        List<Candidato> seleccionados = mejores.stream().sorted(comparador.reversed()).toList();
 
         List<ResultadoSemanticoDTO> resultados = new ArrayList<>();
 
@@ -265,9 +249,8 @@ public class BusquedaSemanticaService {
         return List.copyOf(resultados);
     }
 
-    private double calcularRelevancia(
-            DocumentoIndexado documento, double similitud, Set<String> terminos, boolean seguimiento) {
-
+    private double calcularRelevancia(DocumentoIndexado documento, double similitud,
+                                      Set<String> terminos, boolean seguimiento) {
         if (terminos.isEmpty()) return similitud;
 
         int coincidenciasTema = 0;
@@ -316,9 +299,7 @@ public class BusquedaSemanticaService {
     }
 
     private String normalizar(String texto) {
-        return ACENTOS.matcher(
-                Normalizer.normalize(texto.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
-        ).replaceAll("");
+        return ACENTOS.matcher(Normalizer.normalize(texto.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)).replaceAll("");
     }
 
     private String construirTexto(ConocimientoDTO conocimiento) {
