@@ -2,6 +2,7 @@ package ec.edu.tesis.SeguimientoEvolutivo.RAG.service;
 
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.dto.ChatRespuestaDTO;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.dto.ResultadoSemanticoDTO;
+import ec.edu.tesis.SeguimientoEvolutivo.RAG.util.ConsultaRag;
 import ec.edu.tesis.SeguimientoEvolutivo.dto.HistorialClinicoDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -39,12 +40,20 @@ public class ChatbotService {
             HistorialClinicoDTO historial = contextoPacienteService.obtenerHistorial(contextoId, medico, request);
             registrarTiempo("Obtención del historial", inicio);
 
+            if (ConsultaRag.solicitaCasosExternos(pregunta)) {
+                log.info("Modo de respuesta: CASOS_EXTERNOS RESERVADOS PARA EVALUACIÓN TÉCNICA");
+
+                return new ChatRespuestaDTO(pregunta,
+                        "Los casos de MTSamples están disponibles para evaluación técnica de recuperación. "
+                                + "Su contenido no se utiliza en respuestas sobre el paciente hasta completar la revisión de privacidad y pertinencia.",
+                        List.of(), List.of());
+            }
+
             var tipoDirecto = respuestaClinicaService.clasificar(pregunta);
-            var registros = respuestaClinicaService.obtenerRegistros(historial);
 
             if (tipoDirecto != RespuestaClinicaService.Tipo.ABIERTA) {
                 inicio = System.nanoTime();
-
+                var registros = respuestaClinicaService.obtenerRegistros(historial);
                 var resultado = respuestaClinicaService.responder(tipoDirecto, registros);
 
                 log.info("Modo de respuesta: ESTRUCTURADO");
@@ -57,7 +66,7 @@ public class ChatbotService {
             var contexto = seleccionContextoClinicoService.seleccionar(pregunta, historial);
 
             if (contexto.tipo() == SeleccionContextoClinicoService.TipoConsulta.SEGUIMIENTO_CARDIOVASCULAR) {
-                return responderCardiovascular(pregunta, registros);
+                return responderCardiovascular(pregunta, respuestaClinicaService.obtenerRegistros(historial));
             }
 
             log.info("Modo de respuesta: RAG GENERATIVO");
@@ -66,7 +75,7 @@ public class ChatbotService {
 
             if (contexto.requiereConocimiento()) {
                 inicio = System.nanoTime();
-                conocimientos = seleccionarConocimientos(busquedaSemanticaService.buscar(pregunta));
+                conocimientos = seleccionarConocimientos(busquedaSemanticaService.buscarGeneral(pregunta));
                 registrarTiempo("Recuperación semántica", inicio);
             }
 
@@ -78,6 +87,7 @@ public class ChatbotService {
 
             log.info("Contexto clínico: {} caracteres", contexto.contenido().length());
             log.info("Contexto de conocimiento: {} caracteres", conocimiento.length());
+            log.info("Conocimientos seleccionados: {}", conocimientos.size());
 
             inicio = System.nanoTime();
 
@@ -111,8 +121,7 @@ public class ChatbotService {
         try {
             inicio = System.nanoTime();
 
-            conocimientos = seleccionarConocimientos(busquedaSemanticaService.buscar(pregunta).stream()
-                    .filter(c -> !"MTSamples".equalsIgnoreCase(c.categoria())).toList());
+            conocimientos = seleccionarConocimientos(busquedaSemanticaService.buscarGeneral(pregunta));
 
             registrarTiempo("Recuperación semántica", inicio);
 
@@ -123,11 +132,13 @@ public class ChatbotService {
             log.info("Fuentes clínicas: {}", datosClinicos.fuentes().size());
             log.info("Conocimientos seleccionados: {}", conocimientos.size());
 
-            inicio = System.nanoTime();
-
-            complemento = generacionRespuestaService.generarComplemento(pregunta, conocimiento);
-
-            registrarTiempo("Generación complementaria", inicio);
+            if (conocimiento.isBlank()) {
+                complemento = "No se recuperó conocimiento complementario pertinente.";
+            } else {
+                inicio = System.nanoTime();
+                complemento = generacionRespuestaService.generarComplemento(pregunta, conocimiento);
+                registrarTiempo("Generación complementaria", inicio);
+            }
 
         } catch (RuntimeException ex) {
             log.warn("No se pudo generar el complemento: {}", ex.getClass().getSimpleName());
@@ -145,6 +156,7 @@ public class ChatbotService {
         int longitud = 0;
 
         for (ResultadoSemanticoDTO conocimiento : recuperados) {
+            if ("MTSamples".equalsIgnoreCase(conocimiento.categoria())) continue;
             if (seleccionados.size() >= MAX_CONOCIMIENTOS) break;
 
             int caracteres = representarConocimiento(conocimiento).length() + 1;
@@ -165,9 +177,7 @@ public class ChatbotService {
     }
 
     private String representarConocimiento(ResultadoSemanticoDTO conocimiento) {
-        String fuente = "MTSamples".equalsIgnoreCase(conocimiento.categoria()) ? "Ejemplo externo MTSamples" : "Conocimiento general";
-
-        return "%s | %s | %s | %s".formatted(fuente, conocimiento.id(), conocimiento.tema(), conocimiento.contenido());
+        return "%s | %s | %s | %s".formatted("Conocimiento general", conocimiento.id(), conocimiento.tema(), conocimiento.contenido());
     }
 
     private void registrarTiempo(String etapa, long inicio) {

@@ -4,6 +4,7 @@ import ec.edu.tesis.SeguimientoEvolutivo.RAG.dto.ConocimientoDTO;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.dto.ResultadoSemanticoDTO;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.model.ConocimientoVectorial;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.util.SimilitudCoseno;
+import ec.edu.tesis.SeguimientoEvolutivo.RAG.util.ConsultaRag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -52,7 +53,9 @@ public class BusquedaSemanticaService {
     );
 
     private record DocumentoIndexado(ConocimientoDTO conocimiento, float[] embedding,
-                                    Set<String> terminosTema, Set<String> terminosContenido) {}
+                                    Set<String> terminosTema, Set<String> terminosContenido, Set<ConsultaRag.Tema> temas) {}
+
+    private enum Ruta { GENERAL, CASOS_EXTERNOS, COMBINADA }
 
     private record Candidato(DocumentoIndexado documento, double similitud, double relevancia, int orden) {}
 
@@ -95,7 +98,8 @@ public class BusquedaSemanticaService {
                     conocimiento,
                     SimilitudCoseno.normalizar(embedding),
                     obtenerTerminos(conocimiento.tema().replace("_", " ")),
-                    obtenerTerminos(conocimiento.contenido())
+                    obtenerTerminos(conocimiento.contenido()),
+                    ConsultaRag.temas(conocimiento.tema() + " " + conocimiento.contenido())
             ));
         }
 
@@ -125,20 +129,45 @@ public class BusquedaSemanticaService {
     }
 
     public List<ResultadoSemanticoDTO> buscar(String pregunta) {
-        return buscar(pregunta, null);
+        Ruta ruta = ConsultaRag.solicitaCasosExternos(pregunta) ? Ruta.CASOS_EXTERNOS : Ruta.GENERAL;
+        return buscarPorRuta(pregunta, null, ruta);
+    }
+
+    public List<ResultadoSemanticoDTO> buscarGeneral(String pregunta) {
+        return buscarPorRuta(pregunta, null, Ruta.GENERAL);
+    }
+
+    public List<ResultadoSemanticoDTO> buscarCombinado(String pregunta) {
+        return buscarPorRuta(pregunta, null, Ruta.COMBINADA);
     }
 
     public List<ResultadoSemanticoDTO> buscar(String pregunta, String categoria) {
-        if (!indicePreparado) inicializarIndice();
-
-        return recuperar(generarVectorPregunta(pregunta), categoria, pregunta);
+        if (categoria == null || categoria.isBlank()) return buscar(pregunta);
+        if ("MTSamples".equalsIgnoreCase(categoria)) return buscarPorRuta(pregunta, null, Ruta.CASOS_EXTERNOS);
+        return buscarPorRuta(pregunta, categoria, Ruta.GENERAL);
     }
 
     public List<ResultadoSemanticoDTO> buscarPorVector(float[] vectorPregunta, String categoria) {
-        return recuperar(vectorPregunta, categoria, null);
+        Ruta ruta = "MTSamples".equalsIgnoreCase(categoria) ? Ruta.CASOS_EXTERNOS : Ruta.GENERAL;
+        return recuperar(vectorPregunta, categoria, null, ruta);
     }
 
-    private List<ResultadoSemanticoDTO> recuperar(float[] vectorPregunta, String categoria, String pregunta) {
+    private List<ResultadoSemanticoDTO> buscarPorRuta(String pregunta, String categoria, Ruta ruta) {
+        if (pregunta == null || pregunta.isBlank()) {
+            throw new IllegalArgumentException("La pregunta no puede estar vacía");
+        }
+
+        if (!indicePreparado) inicializarIndice();
+
+        if (ruta == Ruta.CASOS_EXTERNOS && !busquedaDatasetClinicoService.disponible()) {
+            log.info("Ruta de recuperación: CASOS_EXTERNOS. Índice MTSamples no disponible");
+            return List.of();
+        }
+
+        return recuperar(generarVectorPregunta(pregunta), categoria, pregunta, ruta);
+    }
+
+    private List<ResultadoSemanticoDTO> recuperar(float[] vectorPregunta, String categoria, String pregunta, Ruta ruta) {
         if (!embeddingService.esValido(vectorPregunta)) {
             throw new IllegalArgumentException("El vector de búsqueda no es válido");
         }
@@ -146,35 +175,37 @@ public class BusquedaSemanticaService {
         if (!indicePreparado) inicializarIndice();
 
         long inicio = System.nanoTime();
-
         float[] vectorNormalizado = SimilitudCoseno.normalizar(vectorPregunta);
         String texto = pregunta == null ? "" : normalizar(pregunta);
         Set<String> terminos = extraerTerminos(texto);
+        ConsultaRag.Tema tema = ruta == Ruta.COMBINADA ? null : ConsultaRag.temaUnico(pregunta);
 
         boolean seguimiento = texto.contains("seguimiento")
                 || texto.contains("evolucion")
                 || texto.contains("control")
                 || texto.contains("comparacion");
 
-        log.info("Preparación de consulta vectorial y léxica: {} ms",
-                (System.nanoTime() - inicio) / 1_000_000);
+        log.info("Ruta de recuperación: {} | Filtro temático: {}", ruta, tema == null ? "NINGUNO" : tema);
+        log.info("Preparación de consulta vectorial y léxica: {} ms", (System.nanoTime() - inicio) / 1_000_000);
 
-        List<ResultadoSemanticoDTO> resultados = buscarConocimientos(vectorNormalizado, categoria, terminos, seguimiento);
+        List<ResultadoSemanticoDTO> resultados = new ArrayList<>();
 
-        List<ResultadoSemanticoDTO> combinados = new ArrayList<>(resultados);
+        if (ruta != Ruta.CASOS_EXTERNOS) {
+            resultados.addAll(buscarConocimientos(vectorNormalizado, categoria, terminos, seguimiento, tema));
+        }
 
-        if (categoria == null) {
-            combinados.addAll(busquedaDatasetClinicoService.buscarNormalizado(vectorNormalizado));
+        if (ruta != Ruta.GENERAL) {
+            resultados.addAll(busquedaDatasetClinicoService.buscarNormalizado(vectorNormalizado, tema));
         }
 
         log.info("Recuperación vectorial total: {} ms, {} resultados",
-                (System.nanoTime() - inicio) / 1_000_000, combinados.size());
+                (System.nanoTime() - inicio) / 1_000_000, resultados.size());
 
-        return List.copyOf(combinados);
+        return List.copyOf(resultados);
     }
 
     private List<ResultadoSemanticoDTO> buscarConocimientos(float[] vectorPregunta, String categoria,
-                                                         Set<String> terminos, boolean seguimiento) {
+                                                         Set<String> terminos, boolean seguimiento, ConsultaRag.Tema tema) {
         List<DocumentoIndexado> indice = documentosVectoriales;
 
         if (topK <= 0 || indice.isEmpty()) {
@@ -190,11 +221,17 @@ public class BusquedaSemanticaService {
 
         int comparados = 0;
         int coincidencias = 0;
+        int descartadosTema = 0;
 
         for (int i = 0; i < indice.size(); i++) {
             DocumentoIndexado documento = indice.get(i);
 
             if (categoria != null && !documento.conocimiento().categoria().equalsIgnoreCase(categoria)) {
+                continue;
+            }
+
+            if (tema != null && !documento.temas().contains(tema)) {
+                descartadosTema++;
                 continue;
             }
 
@@ -235,9 +272,8 @@ public class BusquedaSemanticaService {
             ));
         }
 
-        log.info("Búsqueda JSON: {} ms, {} comparados, {} coincidencias, {} resultados",
-                (System.nanoTime() - inicio) / 1_000_000,
-                comparados, coincidencias, resultados.size());
+        log.info("Búsqueda JSON: {} ms, {} comparados, {} descartados por tema, {} coincidencias, {} resultados",
+                (System.nanoTime() - inicio) / 1_000_000, comparados, descartadosTema, coincidencias, resultados.size());
 
         seleccionados.forEach(candidato -> log.info(
                 "Conocimiento recuperado: {} | Coseno: {} | Relevancia: {}",

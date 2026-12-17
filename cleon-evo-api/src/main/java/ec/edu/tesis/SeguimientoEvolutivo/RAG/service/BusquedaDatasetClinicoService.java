@@ -3,6 +3,7 @@ package ec.edu.tesis.SeguimientoEvolutivo.RAG.service;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.dto.ResultadoSemanticoDTO;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.model.FragmentoClinico;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.repository.FragmentoClinicoRepository;
+import ec.edu.tesis.SeguimientoEvolutivo.RAG.util.ConsultaRag;
 import ec.edu.tesis.SeguimientoEvolutivo.RAG.util.SimilitudCoseno;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -36,20 +38,9 @@ public class BusquedaDatasetClinicoService {
 
     private volatile List<FragmentoIndexado> fragmentos = List.of();
 
-    private record FragmentoIndexado(
-            String id,
-            String titulo,
-            String contenido,
-            float[] embedding
-    ) {
-    }
+    private record FragmentoIndexado(String id, float[] embedding, Set<ConsultaRag.Tema> temas) {}
 
-    private record Candidato(
-            FragmentoIndexado fragmento,
-            double similitud,
-            int orden
-    ) {
-    }
+    private record Candidato(FragmentoIndexado fragmento, double similitud, int orden) {}
 
     public synchronized void cargarIndice() {
         long inicio = System.nanoTime();
@@ -73,56 +64,62 @@ public class BusquedaDatasetClinicoService {
 
             indice.add(new FragmentoIndexado(
                     fragmento.id(),
-                    fragmento.titulo(),
-                    fragmento.contenido(),
-                    SimilitudCoseno.normalizar(fragmento.embedding())
+                    SimilitudCoseno.normalizar(fragmento.embedding()),
+                    ConsultaRag.temas(fragmento.contenido())
             ));
         }
 
         fragmentos = List.copyOf(indice);
 
-        log.info("Índice MTSamples: {} fragmentos cargados y normalizados en {} ms",
+        log.info("Índice MTSamples: {} fragmentos normalizados y clasificados en {} ms",
                 fragmentos.size(), (System.nanoTime() - inicio) / 1_000_000);
     }
 
+    public boolean disponible() {
+        return habilitada && topK > 0 && !fragmentos.isEmpty();
+    }
+
     public List<ResultadoSemanticoDTO> buscar(float[] vectorPregunta) {
-        if (!habilitada || fragmentos.isEmpty()) {
-            return List.of();
-        }
+        if (!disponible()) return List.of();
 
         embeddingService.validarEmbedding(vectorPregunta);
 
-        return buscarNormalizado(SimilitudCoseno.normalizar(vectorPregunta));
+        return buscarNormalizado(SimilitudCoseno.normalizar(vectorPregunta), null);
     }
 
     List<ResultadoSemanticoDTO> buscarNormalizado(float[] vectorPregunta) {
+        return buscarNormalizado(vectorPregunta, null);
+    }
+
+    List<ResultadoSemanticoDTO> buscarNormalizado(float[] vectorPregunta, ConsultaRag.Tema tema) {
         List<FragmentoIndexado> indice = fragmentos;
 
-        if (!habilitada || indice.isEmpty() || topK <= 0) {
-            return List.of();
-        }
+        if (!habilitada || indice.isEmpty() || topK <= 0) return List.of();
 
         long inicio = System.nanoTime();
 
-        Comparator<Candidato> comparador = Comparator
-                .comparingDouble(Candidato::similitud)
+        Comparator<Candidato> comparador = Comparator.comparingDouble(Candidato::similitud)
                 .thenComparing(Comparator.comparingInt(Candidato::orden).reversed());
 
-        PriorityQueue<Candidato> mejores = new PriorityQueue<>(
-                Math.min(topK, indice.size()), comparador);
+        PriorityQueue<Candidato> mejores = new PriorityQueue<>(Math.min(topK, indice.size()), comparador);
 
         int comparados = 0;
+        int descartadosTema = 0;
         int coincidencias = 0;
 
         for (int i = 0; i < indice.size(); i++) {
             FragmentoIndexado fragmento = indice.get(i);
+
+            if (tema != null && !fragmento.temas().contains(tema)) {
+                descartadosTema++;
+                continue;
+            }
+
             double similitud = SimilitudCoseno.productoEscalar(vectorPregunta, fragmento.embedding());
 
             comparados++;
 
-            if (similitud < similitudMinima) {
-                continue;
-            }
+            if (similitud < similitudMinima) continue;
 
             coincidencias++;
 
@@ -141,15 +138,14 @@ public class BusquedaDatasetClinicoService {
                 .map(candidato -> new ResultadoSemanticoDTO(
                         candidato.fragmento().id(),
                         "MTSamples",
-                        candidato.fragmento().titulo(),
-                        candidato.fragmento().contenido(),
+                        "Caso externo de evaluación técnica",
+                        "Contenido reservado hasta revisión de privacidad y pertinencia.",
                         candidato.similitud()
                 ))
                 .toList();
 
-        log.info("Búsqueda MTSamples: {} ms, {} comparados, {} coincidencias, {} resultados",
-                (System.nanoTime() - inicio) / 1_000_000,
-                comparados, coincidencias, resultados.size());
+        log.info("Búsqueda MTSamples: {} ms, {} comparados, {} descartados por tema, {} coincidencias, {} resultados",
+                (System.nanoTime() - inicio) / 1_000_000, comparados, descartadosTema, coincidencias, resultados.size());
 
         return resultados;
     }

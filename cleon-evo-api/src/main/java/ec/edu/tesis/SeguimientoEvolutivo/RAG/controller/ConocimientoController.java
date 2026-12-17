@@ -30,9 +30,12 @@ public class ConocimientoController {
 
     @PostMapping("/buscar")
     public ResponseEntity<List<ResultadoSemanticoDTO>> buscar(
-            @Valid @RequestBody ConsultaSemanticaDTO consulta) {
+            @Valid @RequestBody ConsultaSemanticaDTO consulta,
+            @RequestParam(name = "combinado", defaultValue = "false") boolean combinado) {
 
-        List<ResultadoSemanticoDTO> resultados = busquedaSemanticaService.buscar(consulta.pregunta());
+        List<ResultadoSemanticoDTO> resultados = combinado
+                ? busquedaSemanticaService.buscarCombinado(consulta.pregunta())
+                : busquedaSemanticaService.buscar(consulta.pregunta());
 
         return ResponseEntity.ok(resultados);
     }
